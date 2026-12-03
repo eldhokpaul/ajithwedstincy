@@ -10,9 +10,9 @@
       <div class="divider"></div>
       <p class="person-name">Tincy Thomas</p>
       <p class="person-details">
-        D/o Thomas &amp; Gigi Thomas<br />
-        Thannichuvattil House<br />
-        Kaippuzha
+        D/o Mr. Thomas &amp; Mrs. Gigi Thomas<br />
+        Thannichuvattil House, Kaipuzha<br />
+        Kottayam, Kerala 686602
       </p>
     </div>
   </section>

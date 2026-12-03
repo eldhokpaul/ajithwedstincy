@@ -17,7 +17,7 @@
 </template>
 
 <script setup>
-import couplePortraitImg from '../assets/images/couple-portrait.jpg'
+import couplePortraitImg from '../assets/images/couple-portrait.png'
 </script>
 
 <style scoped>

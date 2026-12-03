@@ -31,10 +31,11 @@ import MusicToggleButton from './components/MusicToggleButton.vue'
 import { useWeddingMusic } from './composables/useWeddingMusic.js'
 
 const opened = ref(false)
-const { isPlaying, musicLabel, toggleMusic } = useWeddingMusic()
+const { isPlaying, musicLabel, startMusic, toggleMusic } = useWeddingMusic()
 
 function openInvitation() {
   opened.value = true
+  startMusic()
   window.scrollTo({ top: 0, behavior: 'instant' })
 }
 </script>
