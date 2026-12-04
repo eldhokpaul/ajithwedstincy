@@ -6,9 +6,10 @@
       <HeroSection />
       <CountdownSection wedding-date="2027-01-09T10:00:00+05:30" />
       <StorySection />
+      <MomentsGallerySection />
       <EventsSection />
       <FamilySection />
-      <FooterSection />
+      <FooterSection @replay="replayEnvelope" />
       <MusicToggleButton
         :is-playing="isPlaying"
         :label="musicLabel"
@@ -24,6 +25,7 @@ import EnvelopeCover from './components/EnvelopeCover.vue'
 import HeroSection from './components/HeroSection.vue'
 import CountdownSection from './components/CountdownSection.vue'
 import StorySection from './components/StorySection.vue'
+import MomentsGallerySection from './components/MomentsGallerySection.vue'
 import EventsSection from './components/EventsSection.vue'
 import FamilySection from './components/FamilySection.vue'
 import FooterSection from './components/FooterSection.vue'
@@ -36,6 +38,11 @@ const { isPlaying, musicLabel, startMusic, toggleMusic } = useWeddingMusic()
 function openInvitation() {
   opened.value = true
   startMusic()
+  window.scrollTo({ top: 0, behavior: 'instant' })
+}
+
+function replayEnvelope() {
+  opened.value = false
   window.scrollTo({ top: 0, behavior: 'instant' })
 }
 </script>

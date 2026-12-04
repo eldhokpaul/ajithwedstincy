@@ -1,5 +1,20 @@
 <template>
   <section class="hero-section">
+    <!-- Twinkling sunset sparkles -->
+    <svg
+      v-for="(sparkle, idx) in sparkles"
+      :key="'sp-' + idx"
+      class="twinkle sky-sparkle"
+      :style="{ left: sparkle.left, top: sparkle.top, animationDelay: sparkle.delay }"
+      :width="sparkle.size"
+      :height="sparkle.size"
+      viewBox="0 0 24 24"
+      fill="#FFF8DF"
+      aria-hidden="true"
+    >
+      <path d="M12 1L14.4 9.6L23 12L14.4 14.4L12 23L9.6 14.4L1 12L9.6 9.6Z" />
+    </svg>
+
     <div class="palm-horizon" aria-hidden="true">
       <div class="drift">
         <svg
@@ -27,10 +42,17 @@
       </div>
     </div>
 
-    <div class="hero-header">
-      <p class="hero-eyebrow">The wedding of</p>
+    <div class="hero-header reveal-up">
+      <p class="hero-eyebrow">Together with their families</p>
       <h1 class="hero-title">Ajith &amp; Tincy</h1>
       <p class="hero-subtitle">We’re Getting Married!</p>
+      <div class="hero-ornament" aria-hidden="true">
+        <span class="ornament-line"></span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#D96B8A">
+          <path d="M12 21s-8-5.2-8-11a4.5 4.5 0 018-2.7A4.5 4.5 0 0120 10c0 5.8-8 11-8 11z" />
+        </svg>
+        <span class="ornament-line"></span>
+      </div>
     </div>
 
     <div class="hero-scene">
@@ -80,9 +102,14 @@
     </div>
 
     <div class="hero-footer">
-      <p class="hero-date">SATURDAY · 9 JANUARY 2027</p>
-      <p class="hero-venue">10:00 AM · Holy Kings Knanaya Church, Piravom</p>
-      <a class="btn hero-cta" href="#events">View celebrations</a>
+      <div class="hero-badge">
+        <p class="hero-date">SATURDAY · 9 JANUARY 2027</p>
+        <p class="hero-venue">10:00 AM · Holy Kings Knanaya Church, Piravom</p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn hero-cta" href="#events">View celebrations</a>
+        <a class="btn hero-cta-soft" href="#moments">Our moments</a>
+      </div>
     </div>
   </section>
 </template>
@@ -101,25 +128,38 @@ const hearts = [
   { left: '86.2%', top: '30.2%', delay: '1.4s' },
   { left: '83.6%', top: '35.3%', delay: '2.6s' },
 ]
+
+const sparkles = [
+  { left: '14%', top: '12%', size: 11, delay: '0s' },
+  { left: '85%', top: '10%', size: 13, delay: '1.1s' },
+  { left: '24%', top: '23%', size: 9, delay: '2s' },
+  { left: '76%', top: '21%', size: 10, delay: '0.6s' },
+]
 </script>
 
 <style scoped>
 .hero-section {
   position: relative;
   overflow: hidden;
-  padding: 44px 0 48px;
+  padding: 42px 0 44px;
   text-align: center;
-  background: linear-gradient(180deg, #F6C9A5 0%, #F7D9B4 36%, #F8E7C6 68%, #F8F4EA 100%);
+  background: linear-gradient(180deg, #F5C3A2 0%, #F7D7B4 34%, #F9E8C8 68%, #F8F4EA 100%);
+}
+
+.sky-sparkle {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
 }
 
 .palm-horizon {
   position: absolute;
   left: 0;
   right: 0;
-  top: 150px;
+  top: 158px;
   height: 120px;
   overflow: hidden;
-  opacity: 0.5;
+  opacity: 0.48;
 }
 
 .palm-row-svg {
@@ -135,8 +175,8 @@ const hearts = [
 }
 
 .hero-eyebrow {
-  margin: 0 0 2px;
-  font-size: 12px;
+  margin: 0 0 4px;
+  font-size: 11px;
   letter-spacing: 0.28em;
   text-transform: uppercase;
   color: #6B3F1D;
@@ -147,21 +187,37 @@ const hearts = [
   margin: 0;
   font-family: 'Great Vibes', cursive;
   font-weight: 400;
-  font-size: 68px;
-  line-height: 1.1;
-  color: #3A2417;
+  font-size: 66px;
+  line-height: 1.08;
+  color: var(--ink-espresso);
+  text-shadow: 0 2px 14px rgba(255, 248, 224, 0.7);
 }
 
 .hero-subtitle {
-  margin: 6px 0 0;
-  font-size: 19px;
+  margin: 4px 0 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 22px;
   font-weight: 500;
-  color: #3A2417;
+  color: #4D2F1D;
+}
+
+.hero-ornament {
+  margin: 12px auto 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ornament-line {
+  width: 36px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #A67C37, transparent);
 }
 
 .hero-scene {
   position: relative;
-  margin-top: 22px;
+  margin-top: 18px;
   width: 100%;
   aspect-ratio: 390 / 232;
 }
@@ -207,32 +263,62 @@ const hearts = [
 .hero-footer {
   position: relative;
   z-index: 1;
-  padding: 20px 24px 0;
+  padding: 18px 22px 0;
+}
+
+.hero-badge {
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: rgba(255, 253, 246, 0.72);
+  border: 1px solid rgba(166, 124, 55, 0.28);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 6px 20px rgba(58, 36, 23, 0.06);
 }
 
 .hero-date {
   margin: 0 0 4px;
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.14em;
+  color: var(--ink-espresso);
 }
 
 .hero-venue {
   margin: 0;
-  font-size: 14px;
-  color: #3F2A1A;
+  font-size: 13.5px;
+  color: #543927;
+}
+
+.hero-actions {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .hero-cta {
-  margin-top: 24px;
-  min-height: 48px;
-  padding: 0 32px;
+  min-height: 46px;
+  padding: 0 24px;
   display: inline-flex;
   align-items: center;
   border-radius: 999px;
-  background: #2F3E2C;
-  color: #F8F4EA;
-  font-size: 14px;
+  background: var(--ink-forest);
+  color: var(--bg-cream);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.hero-cta-soft {
+  min-height: 46px;
+  padding: 0 22px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  background: rgba(255, 253, 246, 0.86);
+  border: 1.5px solid rgba(47, 62, 44, 0.35);
+  color: var(--ink-forest);
+  font-size: 13.5px;
   font-weight: 600;
 }
 </style>
